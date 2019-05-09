@@ -1,0 +1,1 @@
+Example implementation of Elasticsearch in .NET Core API: https://github.com/drewski371/SearchSandbox
