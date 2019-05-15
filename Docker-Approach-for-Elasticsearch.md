@@ -24,6 +24,4 @@ Now that we have the network setup, run the containers with the following comman
 `docker run -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" --name elasticsearch -d --network esnetwork docker.elastic.co/elasticsearch/elasticsearch:Latest.image.version`
 and
 `docker run -p 5601:5601 --name kibana -d --network esnetwork docker.elastic.co/kibana/kibana:Latest.image.version`
-
-## Step 6:
-Now that we have our containers running we will cluster Kibana and ElasticSearch. This will also be a good approach to multi node solutions later on. Navigate to the solution folder and run: `docker-compose up`. Now when we navigate to 'localhost:9200' we should see our running instance of ES and when we navigate to 'localhost:5601' we should see Kibana running connected to our elastic instance. To terminate the cluster run command `docker-compose down`. To terminate cluster and destroy data volumes run `docker-compose down -v`.
+Naviagate to localhost:9200 for your ES instance and to localhost:5601 for your Kibana instance
