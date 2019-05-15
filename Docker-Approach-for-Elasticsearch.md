@@ -1,6 +1,6 @@
 # Elasticsearch with Docker (locally)
 
-Docker is super powerful and can quickly initialize containers that can be ran locally and those containers can be deployed very easily. With the importance of docker in software development growing I thought it would be a very functional, quick, easy and fun solution to our local dev instances of Elasticsearch. In this wiki I will explain the (few) steps it takes to install and deploy an Elasticsearch instance using docker.
+Docker is super powerful and can quickly initialize containers that can be ran locally and those containers can be deployed very easily. With the importance of docker in software development growing I thought it would be a very functional, quick, easy and fun solution to our local dev instances of Elasticsearch. In this wiki I will explain the steps it takes to install and deploy an Elasticsearch and Kibana instance using docker.
 
 
 ## Step 1: 
