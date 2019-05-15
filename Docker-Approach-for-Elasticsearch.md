@@ -4,28 +4,25 @@ Docker is super powerful and can quickly initialize containers that can be ran l
 
 
 ## Step 1: 
-The obvious step is to install [Docker](https://www.docker.com/get-started).
+Install [Docker](https://www.docker.com/get-started).
 
 ## Step 2:
 Once docker is installed we can use the docker registry to pull down the latest image of elasticsearch. This can be achieved by running the following command from your favorite command line/terminal:
 `docker pull docker.elastic.co/elasticsearch/elasticsearch:Latest.image.version`.
-In our case we want the Lastest.image.version as 6.7.1.
+In our case we want the Lastest.image.version as 7.0.1.
 
 ## Step 3:
-We are gonna want an option to visualize our data and its just a pretty cool interface so we will want to pull down the latest image of Kibana which is achieved by the following command:
+We are gonna want an option to visualize our data so we will want to pull down the latest image of Kibana which is achieved by the following command:
 `docker pull docker.elastic.co/kibana/kibana:Latest.image.version`.
-In our case we want the Lastest.image.version as 6.7.1.
+In our case we want the Lastest.image.version as 7.0.1.
 
 ## Step 4: 
-We want to create a network to run Kibana and Elasticsearch under using a docker network. To do this run the command `docker network create esnetwork --driver=bridge`.
+Create a network to run Kibana and Elasticsearch. To do this run the command `docker network create esnetwork --driver=bridge`.
 
 ## Step 5:
-Now that we have the network setup all we have to do is run the containers with the two commands:
+Now that we have the network setup, run the containers with the following commands:
 docker run -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" --name elasticsearch -d --network esnetwork docker.elastic.co/elasticsearch/elasticsearch:Latest.image.version
 docker run -p 5601:5601 --name kibana -d --network esnetwork docker.elastic.co/kibana/kibana:Latest.image.version
 
 ## Step 6:
-Now that we have our containers set we will need to ensure that when we run the containers we will not lose out data from each instance. So I have compiles a docker-compose.yml that will preserve the data in our database so to run this we need to navigate to the solution folderof the sogeti-portfolio-api and run: `docker-compose up`. Now when we navigate to 'localhost:9200' we should see some JSON values and when we navigate to 'localhost:5601' we should see Kibana up and running connected to our elastic instance. 
-
-I hope this has been helpful. Cheers!
-
+Now that we have our containers running we will cluster Kibana and ElasticSearch. This will also be a good approach to multi node solutions later on. Navigate to the solution folder and run: `docker-compose up`. Now when we navigate to 'localhost:9200' we should see our running instance of ES and when we navigate to 'localhost:5601' we should see Kibana running connected to our elastic instance. To terminate the cluster run command `docker-compose down`. To terminate cluster and destroy data volumes run `docker-compose down -v`.
